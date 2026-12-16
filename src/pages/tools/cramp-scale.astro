@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import CrampScale from "../../islands/CrampScale";
+import { articleUrl, getArticles } from "../../lib/content";
+
+const flags = (await getCollection("redFlags")).map((f) => ({ id: f.id, sign: f.data.sign, urgency: f.data.urgency }));
+const relief = (await getArticles("en")).find((a) => a.data.slug === "how-to-relieve-period-cramps");
+---
+<ToolLayout
+  title="Is My Period Pain Normal? Cramp Severity Check"
+  description="Answer nine quick questions to see whether your period pain looks typical or has signs worth raising with a clinician. Free and private."
+  h1="Cramp Severity Check"
+  intro="Nine questions that compare your period pain with the warning signs health services list. It doesn't diagnose anything; it helps you decide whether to get checked."
+>
+  <CrampScale flags={flags} reliefHref={relief ? articleUrl(relief) : "/relief/"} client:load />
+</ToolLayout>

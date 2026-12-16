@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { t } from "../../i18n";
+import { articleUrl, getArticles } from "../../lib/content";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  flags: CollectionEntry<"redFlags">[];
+  lang?: Locale;
+  compact?: boolean;
+  showMoreLink?: boolean;
+}
+const { flags, lang = "en", compact = false, showMoreLink = true } = Astro.props;
+const ui = t(lang);
+const hasWorryPage = (await getArticles(lang)).some((a) => articleUrl(a) === "/period-pain/when-to-worry/");
+const urgent = flags.filter((f) => f.data.urgency === "urgent");
+const soon = flags.filter((f) => f.data.urgency === "soon");
+---
+{flags.length > 0 && (
+  <aside class:list={["redflags", { compact }]} aria-labelledby="redflags-title">
+    <h2 id="redflags-title" class="rf-title">{ui.redFlags.title}</h2>
+    <p class="rf-lead">{ui.redFlags.lead}</p>
+    {urgent.length > 0 && (
+      <>
+        <p class="rf-group urgent">Get help the same day if:</p>
+        <ul>{urgent.map((f) => <li>{f.data.sign}</li>)}</ul>
+      </>
+    )}
+    {soon.length > 0 && (
+      <>
+        <p class="rf-group">Book an appointment if:</p>
+        <ul>{soon.map((f) => <li>{f.data.sign}</li>)}</ul>
+      </>
+    )}
+    {showMoreLink && hasWorryPage && <a class="rf-more" href="/period-pain/when-to-worry/">{ui.redFlags.more} →</a>}
+  </aside>
+)}
+
+<style>
+  .redflags { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--urgent); border-radius: var(--radius-sm); padding: 1.1rem 1.25rem; }
+  .rf-title { font-size: 1.1rem; letter-spacing: -0.006em; }
+  .rf-lead { margin: 0.35rem 0 0.75rem; color: var(--ink-2); font-size: 0.95rem; }
+  .rf-group { margin: 0.75rem 0 0.25rem; font-weight: 600; font-size: 0.95rem; }
+  .rf-group.urgent { color: var(--urgent); }
+  ul { margin: 0; padding-left: 1.2em; font-size: 0.95rem; }
+  li + li { margin-top: 0.3em; }
+  .rf-more { display: inline-block; margin-top: 0.85rem; font-size: 0.95rem; font-weight: 600; }
+</style>

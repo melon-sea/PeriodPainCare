@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { TOOLS } from "../../lib/content";
+---
+<BaseLayout title="Free Period Pain Tools" description="Free, private tools for period pain: a cramp severity check, a pain tracker and a printable doctor visit checklist. No sign-up.">
+  <section class="wrap tools">
+    <h1>Free tools</h1>
+    <p class="lead">No account, and nothing you enter leaves your device.</p>
+    <div class="grid">
+      {Object.values(TOOLS).map((t) => (
+        <a class="card" href={t.href}><h2>{t.name}</h2><p>{t.blurb}</p></a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools { padding-top: 48px; }
+  .lead { margin: 0.75rem 0 2rem; }
+  h2 { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); }
+</style>

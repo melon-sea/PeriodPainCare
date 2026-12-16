@@ -1,0 +1,47 @@
+[
+  {
+    "id": "medlineplus-period-pain",
+    "title": "Period Pain | Menstrual Cramps",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/periodpain.html",
+    "type": "patientEd",
+    "year": 2024,
+    "accessedAt": "2026-12-16"
+  },
+  {
+    "id": "medlineplus-painful-periods",
+    "title": "Painful menstrual periods",
+    "publisher": "MedlinePlus Medical Encyclopedia, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003150.htm",
+    "type": "patientEd",
+    "year": 2026,
+    "accessedAt": "2026-12-16"
+  },
+  {
+    "id": "nhs-period-pain",
+    "title": "Period pain",
+    "publisher": "NHS",
+    "url": "https://www.nhs.uk/conditions/period-pain/",
+    "type": "patientEd",
+    "year": 2026,
+    "accessedAt": "2026-12-16"
+  },
+  {
+    "id": "cleveland-dysmenorrhea",
+    "title": "Dysmenorrhea: Menstrual Cramps, Causes & Treatments",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/diseases/4148-dysmenorrhea",
+    "type": "patientEd",
+    "year": 2023,
+    "accessedAt": "2026-12-16"
+  },
+  {
+    "id": "fda-k233054",
+    "title": "510(k) Premarket Notification K233054",
+    "publisher": "U.S. Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K233054",
+    "type": "regulatory",
+    "year": 2024,
+    "accessedAt": "2026-12-16"
+  }
+]

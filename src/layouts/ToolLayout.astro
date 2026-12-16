@@ -1,0 +1,36 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import "../styles/tools.css";
+
+interface Props { title: string; description: string; h1: string; intro: string }
+const { title, description, h1, intro } = Astro.props;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: h1,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="wrap tool-page">
+    <nav class="crumbs caption" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Tools</a></nav>
+    <header class="tool-intro">
+      <h1>{h1}</h1>
+      <p class="lead">{intro}</p>
+      <p class="caption">Free. No account. What you enter stays in this browser and is never sent to us.</p>
+    </header>
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .tool-page { max-width: 760px; padding-top: 28px; }
+  .crumbs { margin-bottom: 1.25rem; }
+  .tool-intro { margin-bottom: 1.75rem; }
+  .tool-intro .lead { margin: 0.75rem 0 0.5rem; }
+  .tool-intro .caption { margin: 0; }
+</style>

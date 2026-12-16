@@ -1,0 +1,52 @@
+---
+// "What may help": options graded by strength of evidence, so readers can tell
+// a well-supported option from folk advice at a glance.
+import { t } from "../../i18n";
+import type { Locale } from "../../i18n/config";
+
+interface Option { name: string; level: "strong" | "some" | "limited"; note: string; refIds: string[] }
+interface Props { options: Option[]; order: string[]; lang?: Locale }
+const { options, order, lang = "en" } = Astro.props;
+const ui = t(lang);
+const rank = { strong: 0, some: 1, limited: 2 } as const;
+const sorted = [...options].sort((a, b) => rank[a.level] - rank[b.level]);
+---
+{options.length > 0 && (
+  <section class="options" aria-labelledby="options-title">
+    <h2 id="options-title">{ui.article.whatMayHelp}</h2>
+    <p class="muted small legend">
+      <span class="badge badge-strong">{ui.evidence.strong}</span>
+      <span class="badge badge-some">{ui.evidence.some}</span>
+      <span class="badge badge-limited">{ui.evidence.limited}</span>
+      <a href="/about/editorial-policy/#evidence">How we grade evidence</a>
+    </p>
+    <ul class="list">
+      {sorted.map((o) => (
+        <li>
+          <div class="row">
+            <strong>{o.name}</strong>
+            <span class={`badge badge-${o.level}`}>{ui.evidence[o.level]}</span>
+          </div>
+          <p>
+            {o.note}
+            {o.refIds.length > 0 && (
+              <sup class="cite">[{o.refIds.map((id, i) => <>{i > 0 && ", "}<a href={`#ref-${id}`}>{order.indexOf(id) + 1}</a></>)}]</sup>
+            )}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .options h2 { margin-bottom: 0.5rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0 0 1rem; }
+  .legend a { margin-left: 0.25rem; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.9rem 1rem; }
+  .row { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  .list p { margin: 0.4rem 0 0; color: var(--ink-2); font-size: 0.975rem; }
+  .cite { font-size: 0.7em; line-height: 0; }
+  .cite a { text-decoration: none; }
+</style>

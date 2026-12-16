@@ -1,0 +1,25 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { articleUrl, getArticles } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const people = await getCollection("people");
+  return people.map((person) => ({ params: { slug: person.id }, props: { person } }));
+}
+interface Props { person: CollectionEntry<"people"> }
+const { person } = Astro.props;
+const p = person.data;
+const articles = (await getArticles("en")).filter((a) => a.data.author.id === person.id || a.data.reviewer?.id === person.id);
+---
+<PageLayout title={p.name} description={`${p.name}: ${p.bio}`.slice(0, 155)} h1={p.name} noindex={articles.length === 0}>
+  {p.credentials && <p><strong>{p.credentials}</strong></p>}
+  <p>{p.bio}</p>
+  {p.licenseUrl && <p><a href={p.licenseUrl} rel="noopener" target="_blank">Check license{p.licenseState && ` (${p.licenseState})`}</a></p>}
+  {articles.length > 0 && (
+    <>
+      <h2>Guides</h2>
+      <ul>{articles.map((a) => <li><a href={articleUrl(a)}>{a.data.title}</a></li>)}</ul>
+    </>
+  )}
+</PageLayout>

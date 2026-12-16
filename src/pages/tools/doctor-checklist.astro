@@ -1,0 +1,12 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import DoctorChecklist from "../../islands/DoctorChecklist";
+---
+<ToolLayout
+  title="Period Pain Doctor Visit Checklist (Printable)"
+  description="Build a one-page summary of your period pain symptoms and questions, then print it or save it as a PDF for your appointment."
+  h1="Doctor Visit Checklist"
+  intro="Appointments are short. Put your symptoms, what you've tried and your questions on one page before you go."
+>
+  <DoctorChecklist client:load />
+</ToolLayout>

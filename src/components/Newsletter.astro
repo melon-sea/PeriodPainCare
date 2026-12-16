@@ -1,0 +1,34 @@
+---
+// Email-only signup. The form posts straight to the email provider (Kit, Beehiiv…):
+// set PUBLIC_NEWSLETTER_ACTION to the provider's form endpoint. Until then the form
+// renders disabled, so nothing is collected by accident.
+import { t } from "../i18n";
+import type { Locale } from "../i18n/config";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const ui = t(lang);
+const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
+---
+<section class="newsletter" aria-labelledby="nl-title">
+  <div>
+    <h2 id="nl-title">{ui.newsletter.title}</h2>
+    <p class="muted">{ui.newsletter.body}</p>
+  </div>
+  <form method="post" action={action || undefined} class="nl-form">
+    <label class="visually-hidden" for="nl-email">Email address</label>
+    <input id="nl-email" class="input" type="email" name="email_address" autocomplete="email" placeholder="you@example.com" required disabled={!action} />
+    <button class="btn btn-primary" type="submit" disabled={!action}>{ui.newsletter.cta}</button>
+    <p class="caption">{action ? ui.newsletter.privacy : "Signup opens soon."} <a href="/about/privacy/">Privacy</a></p>
+  </form>
+</section>
+
+<style>
+  .newsletter { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem 2rem; align-items: center; background: var(--surface-2); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
+  .newsletter h2 { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); }
+  .newsletter p { margin: 0.4rem 0 0; }
+  .nl-form { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+  .nl-form .caption { grid-column: 1 / -1; margin: 0.25rem 0 0; }
+  button[disabled], input[disabled] { opacity: 0.55; cursor: not-allowed; }
+  @media (max-width: 720px) { .newsletter { grid-template-columns: 1fr; } .nl-form { grid-template-columns: 1fr; } }
+</style>

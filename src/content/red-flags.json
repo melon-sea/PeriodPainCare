@@ -1,0 +1,100 @@
+[
+  {
+    "id": "fever-with-pelvic-pain",
+    "sign": "You have a fever along with pelvic or period pain.",
+    "urgency": "urgent",
+    "sources": ["medlineplus-period-pain", "medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "sudden-severe-pain",
+    "sign": "Pain is sudden or severe, especially if your period is more than a week late and you have been sexually active.",
+    "urgency": "urgent",
+    "sources": ["medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "unusual-discharge",
+    "sign": "You notice more vaginal discharge than usual, or it smells bad.",
+    "urgency": "urgent",
+    "sources": ["medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "worse-than-usual-painkillers-fail",
+    "sign": "Pain is severe or worse than usual and painkillers have not helped.",
+    "urgency": "urgent",
+    "sources": ["nhs-period-pain"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "suddenly-worse",
+    "sign": "Your cramps suddenly get worse, or your periods become more painful, heavier or irregular.",
+    "urgency": "soon",
+    "sources": ["medlineplus-period-pain", "nhs-period-pain"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "stops-daily-life",
+    "sign": "Pain stops you from going to school or work or doing everyday things, even with self-care and over-the-counter pain relief.",
+    "urgency": "soon",
+    "sources": ["medlineplus-period-pain", "nhs-period-pain", "cleveland-dysmenorrhea"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "new-severe-after-25",
+    "sign": "You are over 25 and have severe cramps for the first time.",
+    "urgency": "soon",
+    "sources": ["medlineplus-period-pain"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "pain-outside-period",
+    "sign": "You have pain when you are not on your period, pain that starts more than 5 days before your period, or pain that continues after it ends.",
+    "urgency": "soon",
+    "sources": ["medlineplus-period-pain", "medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "lasts-over-3-days",
+    "sign": "Cramps last longer than three days.",
+    "urgency": "soon",
+    "sources": ["cleveland-dysmenorrhea"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "pain-sex-toilet",
+    "sign": "You have pain during sex, or when you pee or poo.",
+    "urgency": "soon",
+    "sources": ["nhs-period-pain"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "bleeding-between-periods",
+    "sign": "You bleed between periods or pass blood clots with the pain.",
+    "urgency": "soon",
+    "sources": ["nhs-period-pain", "medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "iud-pain",
+    "sign": "You have period pain with an IUD that was put in more than 3 months ago.",
+    "urgency": "soon",
+    "sources": ["medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "no-relief-3-months",
+    "sign": "Treatments have not relieved your pain after 3 months.",
+    "urgency": "soon",
+    "sources": ["medlineplus-painful-periods"],
+    "reviewerConfirmed": false
+  },
+  {
+    "id": "bloating-weight-loss",
+    "sign": "You have a swollen tummy, lose your appetite, lose weight without trying, or notice a change in how often you pee or poo.",
+    "urgency": "soon",
+    "sources": ["nhs-period-pain"],
+    "reviewerConfirmed": false
+  }
+]

@@ -1,0 +1,182 @@
+/* Type tokens follow the type-spacing skill (references/typography.md).
+   Japanese and Traditional Chinese overrides are ready for when those locales launch. */
+
+:root {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ja: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-zh-hant: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  /* colour: blue and pink: blue for actions and links, pink for accents and soft fills */
+  --bg: #fafbff;
+  --surface: #ffffff;
+  --surface-2: #eef2fd;
+  --ink: #1b2347;
+  --ink-2: #4b5375;
+  --ink-3: #686f8f;
+  --line: #dfe4f4;
+  --accent: #c2386f;
+  --accent-ink: #2b55b5;
+  --accent-soft: #fde9f1;
+  --blue: #2b55b5;
+  --blue-soft: #e7eefc;
+  --pink-light: #f9b8d2;
+  --good: #3f6b58;
+  --good-soft: #e5efe9;
+  --some: #7a5f16;
+  --some-soft: #f5edd8;
+  --limited: #6b6670;
+  --limited-soft: #ecebee;
+  --urgent: #9e2f27;
+  --urgent-soft: #fbe9e6;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(31, 26, 28, 0.05), 0 4px 16px rgba(31, 26, 28, 0.04);
+  --wrap: 1120px;
+  --gutter: clamp(16px, 4vw, 32px);
+
+  --fs-hero: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  --fs-h1: clamp(2rem, 1.45rem + 2.2vw, 3rem);
+  --fs-h2: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-h3: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-caption: 0.75rem;
+
+  --ls-hero: -0.026em;
+  --ls-h1: -0.022em;
+  --ls-h2: -0.016em;
+  --ls-h3: -0.008em;
+  --ls-lead: 0em;
+  --ls-body: 0em;
+  --ls-small: 0.008em;
+  --ls-caption: 0.012em;
+  --ls-tag: 0.06em;
+
+  --lh-hero: 1.04;
+  --lh-h1: 1.08;
+  --lh-h2: 1.15;
+  --lh-h3: 1.25;
+  --lh-lead: 1.45;
+  --lh-body: 1.6;
+  --lh-small: 1.45;
+  --lh-caption: 1.4;
+
+  --measure: 68ch;
+}
+
+:root:lang(ja), :lang(ja) {
+  --ls-hero: -0.01em; --ls-h1: -0.01em; --ls-h2: 0em; --ls-h3: 0em;
+  --ls-lead: 0.01em; --ls-body: 0.01em; --ls-small: 0.02em; --ls-caption: 0.02em;
+  --lh-hero: 1.2; --lh-h1: 1.25; --lh-h2: 1.35; --lh-h3: 1.45;
+  --lh-lead: 1.6; --lh-body: 1.8; --lh-small: 1.6; --lh-caption: 1.55;
+  --measure: 40em;
+}
+:root:lang(zh), :lang(zh) {
+  --ls-hero: 0em; --ls-h1: 0em; --ls-h2: 0em; --ls-h3: 0em;
+  --ls-lead: 0em; --ls-body: 0em; --ls-small: 0em; --ls-caption: 0em;
+  --lh-hero: 1.3; --lh-h1: 1.35; --lh-h2: 1.4; --lh-h3: 1.5;
+  --lh-lead: 1.7; --lh-body: 1.8; --lh-small: 1.7; --lh-caption: 1.6;
+  --measure: 40em;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+:where([lang|="ja"]) { font-family: var(--font-ja); letter-spacing: var(--ls-body); line-height: var(--lh-body); line-break: strict; }
+:where([lang|="zh"]) { font-family: var(--font-zh-hant); letter-spacing: var(--ls-body); line-height: var(--lh-body); line-break: strict; }
+
+h1, h2, h3, .hero { margin: 0; font-weight: 650; text-wrap: balance; color: var(--ink); }
+.hero { font-size: var(--fs-hero); letter-spacing: var(--ls-hero); line-height: var(--lh-hero); }
+h1 { font-size: var(--fs-h1); letter-spacing: var(--ls-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-h2); letter-spacing: var(--ls-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); line-height: var(--lh-h3); }
+.lead { font-size: var(--fs-lead); letter-spacing: var(--ls-lead); line-height: var(--lh-lead); color: var(--ink-2); }
+small, .small { font-size: var(--fs-small); letter-spacing: var(--ls-small); line-height: var(--lh-small); }
+.caption { font-size: var(--fs-caption); letter-spacing: var(--ls-caption); line-height: var(--lh-caption); color: var(--ink-3); }
+.tag { font-size: var(--fs-caption); letter-spacing: var(--ls-tag); text-transform: uppercase; font-weight: 600; color: var(--accent); }
+:is(p, li, dd) { text-wrap: pretty; }
+:lang(ja) :is(.hero, h1, h2, h3, .lead, button) { word-break: auto-phrase; }
+
+a { color: var(--accent-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.stack > * + * { margin-top: var(--stack, 1rem); }
+.muted { color: var(--ink-2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 46px; padding: 0 1.25rem; border-radius: 999px;
+  font: inherit; font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #23469a; color: #fff; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--ink-3); color: var(--ink); }
+
+/* cards */
+.card {
+  display: block; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.25rem 1.25rem 1.35rem; color: inherit; text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+a.card:hover { border-color: #c3cdec; transform: translateY(-1px); color: inherit; }
+.card h3 { font-size: 1.125rem; letter-spacing: -0.006em; line-height: 1.3; }
+.card p { margin: 0.5rem 0 0; color: var(--ink-2); font-size: 0.975rem; line-height: 1.5; }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+.section { padding: clamp(48px, 7vw, 88px) 0; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.section-head p { margin: 0.4rem 0 0; }
+
+/* notices */
+.notice { border-radius: var(--radius-sm); padding: 0.85rem 1rem; font-size: 0.95rem; line-height: 1.5; }
+.notice-draft { background: var(--some-soft); color: #5c4710; border: 1px solid #e8d9b0; }
+.notice-affiliate { background: var(--surface-2); color: var(--ink-2); }
+.notice-emergency { background: var(--urgent-soft); color: #6f211c; }
+
+/* evidence badges */
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.2rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.badge-strong { background: var(--good-soft); color: var(--good); }
+.badge-some { background: var(--some-soft); color: var(--some); }
+.badge-limited { background: var(--limited-soft); color: var(--limited); }
+
+/* prose */
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { margin-top: 2.2em; }
+.prose h3 { margin-top: 1.8em; }
+.prose ul, .prose ol { padding-left: 1.25em; }
+.prose li + li { margin-top: 0.4em; }
+.prose p { margin-bottom: 0; }
+.prose sup a { text-decoration: none; font-size: 0.75em; padding: 0 0.1em; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.prose th, .prose td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+/* forms */
+input, select, textarea, button { font: inherit; }
+.field { display: grid; gap: 0.35rem; }
+.field label, .field legend { font-weight: 600; font-size: 0.95rem; }
+.input {
+  width: 100%; min-height: 44px; padding: 0.55rem 0.8rem; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--surface); color: var(--ink);
+}
+.input:focus { border-color: var(--ink-3); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }

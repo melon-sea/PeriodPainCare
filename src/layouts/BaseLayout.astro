@@ -1,0 +1,65 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { LOCALES, type Locale } from "../i18n/config";
+import { t } from "../i18n";
+
+interface Alternate { locale: Locale; href: string }
+interface Props {
+  title: string;
+  description: string;
+  lang?: Locale;
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  jsonLd?: object | object[];
+  alternates?: Alternate[];
+}
+
+const { title, description, lang = "en", noindex = false, ogType = "website", jsonLd, alternates = [] } = Astro.props;
+const ui = t(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes(ui.siteName) ? title : `${title} | ${ui.siteName}`;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const liveAlternates = alternates.filter((a) => LOCALES[a.locale].enabled);
+---
+<!doctype html>
+<html lang={LOCALES[lang].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {liveAlternates.length > 1 && liveAlternates.map((a) => (
+      <link rel="alternate" hreflang={LOCALES[a.locale].htmlLang} href={new URL(a.href, Astro.site).href} />
+    ))}
+    {liveAlternates.length > 1 && <link rel="alternate" hreflang="x-default" href={new URL(liveAlternates.find((a) => a.locale === "en")?.href ?? Astro.url.pathname, Astro.site).href} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#fafbff" />
+    {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: #fff; padding: 0.5rem 1rem; border-radius: 8px; }
+  .skip:focus { left: 8px; }
+  main { min-height: 60vh; }
+</style>

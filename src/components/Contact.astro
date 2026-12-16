@@ -1,0 +1,4 @@
+---
+import { CONTACT_EMAIL } from "../config/site";
+---
+{CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <span>a contact address that we will publish on this page before launch</span>}

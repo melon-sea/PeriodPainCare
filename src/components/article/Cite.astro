@@ -1,0 +1,19 @@
+---
+// Inline citation for MDX: <Cite id="nhs-period-pain" />  or  <Cite id={["a", "b"]} />
+// Numbers follow the order of the article's `references` frontmatter,
+// which the article page stores in Astro.locals.refOrder before rendering the body.
+interface Props { id: string | string[] }
+const ids = Array.isArray(Astro.props.id) ? Astro.props.id : [Astro.props.id];
+const order: string[] = (Astro.locals as { refOrder?: string[] }).refOrder ?? [];
+const nums = ids.map((id) => {
+  const n = order.indexOf(id) + 1;
+  if (n === 0) throw new Error(`<Cite id="${id}"> is not in this article's references list.`);
+  return { id, n };
+});
+---
+<sup class="cite">[{nums.map((x, i) => <>{i > 0 && ", "}<a href={`#ref-${x.id}`} aria-label={`Reference ${x.n}`}>{x.n}</a></>)}]</sup>
+
+<style>
+  .cite { font-size: 0.7em; line-height: 0; color: var(--ink-3); white-space: nowrap; }
+  .cite a { text-decoration: none; }
+</style>

@@ -1,0 +1,58 @@
+---
+import Logo from "./Logo.astro";
+import { t } from "../i18n";
+import { localePath, type Locale } from "../i18n/config";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const ui = t(lang);
+const L = (p: string) => localePath(lang, p);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="notice notice-emergency emergency">{ui.emergency}</p>
+    <div class="cols">
+      <div class="brand">
+        <Logo />
+        <p class="small muted">{ui.tagline}. {ui.footer.privacy}</p>
+      </div>
+      <nav aria-label="Learn">
+        <p class="tag">Learn</p>
+        <a href={L("/period-pain/")}>Period pain</a>
+        <a href={L("/symptoms/")}>Symptoms</a>
+        <a href={L("/conditions/")}>Conditions</a>
+        <a href={L("/relief/")}>Pain relief</a>
+      </nav>
+      <nav aria-label="Tools and reviews">
+        <p class="tag">Use</p>
+        <a href={L("/tools/")}>Free tools</a>
+        <a href={L("/reviews/")}>Product reviews</a>
+        <a href={L("/reviews/how-we-test/")}>How we test</a>
+      </nav>
+      <nav aria-label={ui.footer.trust}>
+        <p class="tag">{ui.footer.trust}</p>
+        <a href={L("/about/")}>About us</a>
+        <a href={L("/about/medical-review-policy/")}>Medical review policy</a>
+        <a href={L("/about/editorial-policy/")}>Editorial policy</a>
+        <a href={L("/about/affiliate-disclosure/")}>Affiliate disclosure</a>
+        <a href={L("/about/privacy/")}>Privacy</a>
+        <a href={L("/about/corrections/")}>Corrections</a>
+      </nav>
+    </div>
+    <p class="caption legal">{ui.article.disclaimer} © {year} PeriodPainCare.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 64px; border-top: 1px solid var(--line); background: var(--surface); padding: 40px 0 32px; }
+  .emergency { margin: 0 0 32px; }
+  .cols { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+  .brand p { margin: 0.75rem 0 0; max-width: 30ch; }
+  nav { display: grid; gap: 0.5rem; align-content: start; }
+  nav .tag { margin: 0 0 0.25rem; }
+  nav a { color: var(--ink-2); text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+  .legal { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+</style>

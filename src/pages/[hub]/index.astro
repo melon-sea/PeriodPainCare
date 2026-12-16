@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { t } from "../../i18n";
+import { articleUrl, getHubsWithCounts, HUB_MIN_ARTICLES, TOOLS } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const hubs = await getHubsWithCounts("en");
+  return hubs.map((h) => ({ params: { hub: h.hub }, props: h }));
+}
+
+const { hub, articles } = Astro.props;
+const ui = t("en");
+const info = ui.hubs[hub];
+const thin = articles.length < HUB_MIN_ARTICLES;
+const intro: Record<string, string> = {
+  "period-pain": "Most period pain comes from the uterus contracting to shed its lining. Start here to understand what's typical, how long cramps last, and when pain is a sign of something else.",
+  symptoms: "Cramps don't always come alone. These guides explain the symptoms that often travel with period pain and which combinations are worth getting checked.",
+  conditions: "When period pain is caused by another condition, it's called secondary dysmenorrhea. These guides explain the most common causes and how they're diagnosed.",
+  relief: "Some ways to ease cramps are well supported by research; others have little evidence behind them. Every guide here labels the strength of the evidence.",
+};
+const tools = hub === "relief" ? ["period-pain-tracker"] : ["cramp-scale"];
+---
+<BaseLayout title={`${info.name}: guides`} description={`${info.blurb} Clear, evidence-based guides reviewed by clinicians.`} noindex={thin}>
+  <section class="wrap hub">
+    <p class="tag">Guides</p>
+    <h1>{info.name}</h1>
+    <p class="lead intro">{intro[hub]}</p>
+    {articles.length === 0 && <p>Guides in this section are in medical review. They will appear here once a clinician has checked them.</p>}
+    <div class="grid list">
+      {articles.map((a) => (
+        <a class="card" href={articleUrl(a)}>
+          {a.data.status !== "published" && <span class="badge badge-some">Draft</span>}
+          <h3>{a.data.title}</h3>
+          <p>{a.data.description}</p>
+        </a>
+      ))}
+    </div>
+    <div class="tools">
+      {tools.map((id) => {
+        const tool = TOOLS[id as keyof typeof TOOLS];
+        return <a class="card tool" href={tool.href}><p class="tag">Free tool</p><h3>{tool.name}</h3><p>{tool.blurb}</p></a>;
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub { padding-top: 48px; }
+  .intro { max-width: 62ch; margin: 1rem 0 2.5rem; }
+  .list .badge { margin-bottom: 0.6rem; }
+  .tools { margin-top: 2.5rem; max-width: 560px; }
+  .tool { background: var(--accent-soft); border-color: transparent; }
+</style>

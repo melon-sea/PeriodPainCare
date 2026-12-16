@@ -1,0 +1,12 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import PainTracker from "../../islands/PainTracker";
+---
+<ToolLayout
+  title="Free Period Pain Tracker (No Sign-Up)"
+  description="Log period pain, symptoms and what helped. Your data stays on your device and exports to CSV or your doctor visit checklist."
+  h1="Period Pain Tracker"
+  intro="Note how bad the pain was, where it hurt and what you tried. After a cycle or two you'll see what helps and have something concrete to show a clinician."
+>
+  <PainTracker client:load />
+</ToolLayout>
