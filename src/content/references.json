@@ -43,5 +43,41 @@
     "type": "regulatory",
     "year": 2024,
     "accessedAt": "2026-12-16"
+  },
+  {
+    "id": "nhs-endometriosis",
+    "title": "Endometriosis",
+    "publisher": "NHS",
+    "url": "https://www.nhs.uk/conditions/endometriosis/",
+    "type": "patientEd",
+    "year": 2024,
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "medlineplus-endometriosis",
+    "title": "Endometriosis",
+    "publisher": "MedlinePlus, U.S. National Library of Medicine",
+    "url": "https://medlineplus.gov/endometriosis.html",
+    "type": "patientEd",
+    "year": 2025,
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "cleveland-endometriosis",
+    "title": "Endometriosis: Causes, Symptoms, Diagnosis & Treatment",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/diseases/10857-endometriosis",
+    "type": "patientEd",
+    "year": 2024,
+    "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "jo-lee-2018-heat",
+    "title": "Heat therapy for primary dysmenorrhea: A systematic review and meta-analysis of its effects on pain relief and quality of life",
+    "publisher": "Jo J, Lee SH. Scientific Reports",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30389956/",
+    "type": "review",
+    "year": 2018,
+    "accessedAt": "2026-12-17"
   }
 ]
