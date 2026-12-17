@@ -52,7 +52,7 @@ const articles = defineCollection({
     })
     .superRefine((d, ctx) => {
       if (d.status === "published") {
-        if (!d.reviewer) ctx.addIssue({ code: "custom", message: "Published article needs a medical reviewer." });
+        if (!d.reviewer) ctx.addIssue({ code: "custom", message: "Published article needs a named reviewer." });
         if (!d.reviewedAt) ctx.addIssue({ code: "custom", message: "Published article needs reviewedAt." });
         if (!d.publishedAt) ctx.addIssue({ code: "custom", message: "Published article needs publishedAt." });
       }
@@ -62,13 +62,13 @@ const articles = defineCollection({
     }),
 });
 
-/** Writers and medical reviewers. Never invent a person or a credential. */
+/** Writers and reviewers. Never invent a person or a credential. A medicalReviewer must be a licensed clinician with a public license lookup; anyone else is a contentReviewer. */
 const people = defineCollection({
   loader: file("./src/content/people.json"),
   schema: z
     .object({
       name: z.string(),
-      role: z.enum(["writer", "medicalReviewer", "editor"]),
+      role: z.enum(["writer", "medicalReviewer", "contentReviewer", "editor"]),
       credentials: z.string().optional(),
       bio: z.string(),
       photo: z.string().optional(),

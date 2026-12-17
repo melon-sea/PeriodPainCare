@@ -34,60 +34,85 @@ const jsonLd = {
   description: "Evidence-based guides, free private tools and tested product reviews for period pain.",
 };
 ---
-<BaseLayout title={`${ui.siteName}: Evidence-Based Help for Period Pain`} description="Understand your period cramps, find relief that's backed by evidence, and track your pain privately. Clinician-reviewed guides and tested product reviews." jsonLd={jsonLd}>
-  <section class="hero-wrap">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="tag">Period pain, explained honestly</p>
-        <h1 class="hero">Period pain shouldn't run your month.</h1>
-        <p class="lead sub">Understand why it hurts, find relief that's actually backed by evidence, and know when to get checked.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="/tools/cramp-scale/">Is my pain normal?</a>
-          <a class="btn btn-ghost" href="/relief/">Ways to feel better</a>
-        </div>
-        <ul class="proof small">
-          <li>Every medical guide reviewed by a licensed clinician</li>
-          <li>Tools that keep your data on your device</li>
-          <li>Sources linked on every guide</li>
-        </ul>
+<BaseLayout title={`${ui.siteName}: Evidence-Based Help for Period Pain`} description="Understand your period cramps, find relief that's backed by evidence, and track your pain privately. Sourced guides with a named reviewer, and honest product reviews." jsonLd={jsonLd}>
+  <section class="frame hero-sec">
+    <p class="tag">Period pain, explained honestly</p>
+    <h1 class="hero">Period pain shouldn't run your month.</h1>
+    <p class="lead sub">Understand why it hurts, find relief that's backed by evidence, and know when to get checked.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="/tools/cramp-scale/">Is my pain normal?</a>
+      <a class="btn btn-ghost" href={reliefHref}>Ways to feel better</a>
+    </div>
+    <p class="small muted under">Free tools · No sign-up · Your data stays on your device</p>
+
+    <div class="showcase">
+      <input type="radio" name="demo" id="demo-check" checked />
+      <input type="radio" name="demo" id="demo-track" />
+      <input type="radio" name="demo" id="demo-visit" />
+      <div class="switch">
+        <label for="demo-check">Check</label>
+        <label for="demo-track">Track</label>
+        <label for="demo-visit">Prepare</label>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 360 360" width="100%" height="100%">
-          <defs>
-            <radialGradient id="warm" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#f9b8d2" />
-              <stop offset="60%" stop-color="#dfe6fc" />
-              <stop offset="100%" stop-color="#fafbff" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <circle cx="180" cy="170" r="170" fill="url(#warm)" />
-          <circle cx="180" cy="170" r="96" fill="#fff" fill-opacity="0.65" />
-          <g fill="none" stroke="#c2386f" stroke-linecap="round" stroke-width="5">
-            <path d="M120 186c20-22 40-22 60 0s40 22 60 0" />
-            <path d="M120 156c20-22 40-22 60 0s40 22 60 0" stroke="#2b55b5" />
-          </g>
-        </svg>
+      <div class="stage">
+        <div class="panel p-check">
+          <div class="win">
+            <p class="win-h">Cramp Severity Check</p>
+            <p class="q-t">At its worst, how bad is your period pain?</p>
+            <div class="slider"><span style="width:70%"></span></div>
+            <p class="big">7<small>/10</small></p>
+            <p class="q-t">Do painkillers and heat help?</p>
+            <div class="pills"><i>Yes, mostly</i><i class="on">A little</i><i>No</i></div>
+          </div>
+          <div class="win note">
+            <p class="win-h">Worth talking to a clinician</p>
+            <p>Pain that stops everyday things, even with self-care, is a good reason to book an appointment.</p>
+          </div>
+        </div>
+        <div class="panel p-track">
+          <div class="win">
+            <p class="win-h">Period Pain Tracker</p>
+            {[["Mon", 80, "Heat, ibuprofen"], ["Tue", 60, "Heat"], ["Wed", 30, "Walk"], ["Thu", 10, "—"]].map(([d, v, n]) => (
+              <div class="row"><b>{d}</b><span class="meter-demo"><span style={`width:${v}%`}></span></span><em>{n}</em></div>
+            ))}
+          </div>
+          <div class="win note">
+            <p class="win-h">What helped</p>
+            <p>See which things you tried made a difference, cycle after cycle.</p>
+          </div>
+        </div>
+        <div class="panel p-visit">
+          <div class="win">
+            <p class="win-h">Notes for my appointment</p>
+            <ul>
+              <li>Worst pain 8/10, lower belly and back</li>
+              <li>Heat helped a little</li>
+              <li>Question: could something be causing this?</li>
+              <li>Question: which pain relief, and when?</li>
+            </ul>
+          </div>
+          <div class="win note">
+            <p class="win-h">One printable page</p>
+            <p>Appointments are short. Bring your symptoms and questions with you.</p>
+          </div>
+        </div>
+        <p class="caption demo-label">Example data</p>
       </div>
     </div>
   </section>
 
-  <section class="wrap quick" aria-labelledby="quick-t">
-    <h2 id="quick-t" class="visually-hidden">What do you need help with?</h2>
+  <section class="frame block">
+    <h2 class="big-h">What do you need<br />help with today?</h2>
     <div class="quick-grid">
       {quick.map((q) => (
-        <a class="card q" href={q.href}><h3>{q.label}</h3><p>{q.sub}</p><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="q" href={q.href}><h3>{q.label}</h3><p>{q.sub}</p><span class="plus" aria-hidden="true">→</span></a>
       ))}
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="section-head">
-      <div>
-        <h2>Understand your period pain</h2>
-        <p class="muted">Start with the questions people ask most.</p>
-      </div>
-    </div>
-    {featured.length === 0 && <p>Our guides are in medical review and will be published here soon.</p>}
+  <section class="frame block">
+    <h2 class="big-h">Understand<br />your period pain.</h2>
+    {featured.length === 0 && <p class="muted">Our guides are being reviewed and will be published here soon.</p>}
     <div class="grid">
       {featured.map((a) => (
         <a class="card" href={articleUrl(a)}>
@@ -104,96 +129,96 @@ const jsonLd = {
     )}
   </section>
 
-  <section class="band">
-    <div class="wrap section flags-grid">
-      <div>
-        <h2>Know when it's more than cramps</h2>
-        <p class="muted">Most period pain is common and manageable. A few signs mean you should get help the same day.</p>
-        <a class="btn btn-ghost" href={worryHref}>{worryHref === "/tools/cramp-scale/" ? "Check your symptoms" : "All warning signs"}</a>
-      </div>
-      <ul class="flag-list">
-        {urgentFlags.map((f) => <li>{f.data.sign}</li>)}
-      </ul>
+  <section class="frame block split">
+    <div>
+      <h2 class="big-h">Know when it's<br />more than cramps.</h2>
+      <p class="muted">Most period pain is common and manageable. A few signs mean you should get help the same day.</p>
+      <a class="btn btn-ghost" href={worryHref}>{worryHref === "/tools/cramp-scale/" ? "Check your symptoms" : "All warning signs"}</a>
+    </div>
+    <ul class="flag-list">
+      {urgentFlags.map((f) => <li>{f.data.sign}</li>)}
+    </ul>
+  </section>
+
+  <section class="frame block">
+    <h2 class="big-h">How we work.</h2>
+    <div class="trio">
+      <div><h3>Checked before publishing</h3><p>A named reviewer checks every guide against its sources before it's published. Their qualifications are shown on the page, and guides are re-checked every 12 months.</p><a class="small" href="/about/medical-review-policy/">Medical review policy</a></div>
+      <div><h3>Sources you can check</h3><p>We cite public-health and clinical sources such as MedlinePlus and the NHS, and link every one.</p><a class="small" href="/about/editorial-policy/">Editorial policy</a></div>
+      <div><h3>Measured, not guessed</h3><p>Product testing is in progress. We'll say plainly what we haven't tested.</p><a class="small" href="/reviews/how-we-test/">How we test</a></div>
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="section-head">
-      <div>
-        <h2>Get to know your pain</h2>
-        <p class="muted">Free, no sign-up, and nothing you enter leaves your device.</p>
-      </div>
-      <a href="/tools/">All tools →</a>
-    </div>
-    <div class="grid">
-      {Object.values(TOOLS).map((tool) => (
-        <a class="card tool" href={tool.href}><p class="tag">Free tool</p><h3>{tool.name}</h3><p>{tool.blurb}</p></a>
-      ))}
-    </div>
+  <section class="frame block closer">
+    <h2 class="hero">Start with your<br />next period.</h2>
+    <p class="lead">Log it once. See what helps. Take it to your doctor.</p>
+    <div class="ctas"><a class="btn btn-primary" href="/tools/period-pain-tracker/">Open the tracker</a><a class="btn btn-ghost" href="/tools/">All tools</a></div>
   </section>
 
-  <section class="wrap section reviews">
-    <div class="review-card">
-      <div>
-        <p class="tag">Product reviews</p>
-        <h2>Heating pads and TENS, measured before we recommend them</h2>
-        <p class="muted">Testing is in progress. We'll measure how hot they get, how fast, and when they switch off, and say plainly what we haven't tested.</p>
-      </div>
-      <div class="ctas">
-        <a class="btn btn-primary" href="/reviews/">Review status</a>
-        <a class="btn btn-ghost" href="/reviews/how-we-test/">How we test</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section trust">
-    <h2>How we work</h2>
-    <div class="grid">
-      <div class="card"><h3>Reviewed by clinicians</h3><p>Medical guides are checked by a licensed clinician before they're published, and re-checked every 12 months.</p><a class="small" href="/about/medical-review-policy/">Medical review policy</a></div>
-      <div class="card"><h3>Sources you can check</h3><p>We cite public-health and clinical sources such as MedlinePlus and the NHS, and link every one.</p><a class="small" href="/about/editorial-policy/">Editorial policy</a></div>
-      <div class="card"><h3>Honest about money</h3><p>Some links earn us a commission. That never decides what we recommend or how we rank it.</p><a class="small" href="/about/affiliate-disclosure/">Affiliate disclosure</a></div>
-    </div>
-  </section>
-
-  <section class="wrap"><Newsletter /></section>
+  <section class="frame block"><Newsletter /></section>
 </BaseLayout>
 
 <style>
-  .hero-wrap { padding: clamp(40px, 7vw, 96px) 0 clamp(24px, 4vw, 48px); }
-  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
-  .hero { margin-top: 0.75rem; max-width: 14ch; }
-  .sub { margin: 1.25rem 0 0; max-width: 46ch; }
+  .hero-sec { padding-top: clamp(48px, 8vw, 104px); padding-bottom: 56px; }
+  .hero { margin-top: 0.9rem; max-width: 16ch; }
+  .sub { margin: 1.25rem 0 0; max-width: 50ch; }
   .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-  .proof { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 0.4rem; color: var(--ink-2); }
-  .proof li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 0.6rem; vertical-align: middle; }
-  .hero-art { max-width: 380px; justify-self: center; width: 100%; aspect-ratio: 1; }
-  .q:nth-child(odd) { background: var(--accent-soft); border-color: transparent; }
-  .q:nth-child(even) { background: var(--blue-soft); border-color: transparent; }
-  .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-  .q { position: relative; padding-right: 2.5rem; }
-  .q .arrow { position: absolute; right: 1.1rem; top: 1.2rem; color: var(--accent); font-weight: 600; }
+  .under { margin: 1rem 0 0; }
+  .showcase { margin-top: 56px; text-align: center; }
+  .showcase > input { position: absolute; opacity: 0; pointer-events: none; }
+  .switch { display: inline-flex; gap: 2px; padding: 4px; background: var(--surface-2); border-radius: 999px; }
+  .switch label { padding: 0.5rem 1.15rem; min-height: 40px; border-radius: 999px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: var(--ink-2); }
+  #demo-check:checked ~ .switch label[for="demo-check"], #demo-track:checked ~ .switch label[for="demo-track"], #demo-visit:checked ~ .switch label[for="demo-visit"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+  #demo-check:focus-visible ~ .switch label[for="demo-check"], #demo-track:focus-visible ~ .switch label[for="demo-track"], #demo-visit:focus-visible ~ .switch label[for="demo-visit"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage { margin-top: 20px; border: 1px solid var(--line); border-radius: 24px; padding: clamp(14px, 3vw, 40px); text-align: left; background: linear-gradient(135deg, var(--blue-soft), var(--accent-soft)); }
+  .panel { display: none; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; min-height: 290px; }
+  #demo-check:checked ~ .stage .p-check, #demo-track:checked ~ .stage .p-track, #demo-visit:checked ~ .stage .p-visit { display: grid; }
+  .win { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem 1.4rem; box-shadow: 0 12px 32px rgba(27, 35, 71, 0.08); }
+  .win p, .win ul { margin: 0; }
+  .win-h { font-weight: 600; margin-bottom: 0.9rem !important; }
+  .note { color: var(--ink-2); font-size: 0.95rem; margin-top: 40px; }
+  .note .win-h { color: var(--accent); margin-bottom: 0.4rem !important; }
+  .q-t { font-size: 0.95rem; margin-top: 0.5rem !important; }
+  .slider, .meter-demo { display: block; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .slider { margin-top: 0.6rem; }
+  .slider span, .meter-demo span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--accent)); }
+  .big { font-size: 2rem; font-weight: 500; line-height: 1.3; }
+  .big small { font-size: 1rem; color: var(--ink-3); }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .pills i { font-style: normal; font-size: 0.875rem; padding: 0.35rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; }
+  .pills i.on { background: var(--accent-soft); border-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 2.5rem 1fr minmax(0, 9rem); gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+  .row em { font-style: normal; color: var(--ink-3); }
+  .win ul { list-style: none; padding: 0; }
+  .win li { padding: 0.65rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .demo-label { margin: 14px 0 0; text-align: right; }
+  .block { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .big-h { font-size: var(--fs-h1); letter-spacing: var(--ls-h1); line-height: var(--lh-h1); margin-bottom: 2.25rem; }
+  .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .q { position: relative; display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.35rem 4rem 1.35rem 1.4rem; }
+  .q:hover { border-color: var(--accent); color: inherit; }
+  .q h3 { font-size: 1.125rem; font-weight: 500; }
+  .q p { margin: 0.3rem 0 0; color: var(--ink-2); font-size: 0.95rem; }
+  .plus { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-content: center; color: var(--accent); }
   .hubs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
   .hub-link { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.45rem 0.9rem; text-decoration: none; color: var(--ink); font-weight: 500; font-size: 0.95rem; }
   .hub-link .caption { margin-left: 0.35rem; }
-  .band { background: var(--surface); border-block: 1px solid var(--line); }
-  .flags-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
-  .flags-grid p { margin: 0.75rem 0 1.25rem; }
+  .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+  .split .big-h { margin-bottom: 1rem; }
+  .split p { margin: 0 0 1.5rem; }
   .flag-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
-  .flag-list li { background: var(--urgent-soft); color: #5e1f1a; border-radius: var(--radius-sm); padding: 0.8rem 1rem; font-size: 0.975rem; }
-  .tool { background: var(--accent-soft); border-color: transparent; }
-  .review-card { display: grid; grid-template-columns: 1.4fr auto; gap: 1.5rem 2.5rem; align-items: center; background: var(--ink); color: #fff; border-radius: calc(var(--radius) + 6px); padding: clamp(1.5rem, 4vw, 2.75rem); }
-  .review-card h2 { color: #fff; margin-top: 0.4rem; max-width: 22ch; }
-  .review-card .tag { color: #f9b8d2; }
-  .review-card .muted { color: #cbd3ee; margin: 0.75rem 0 0; max-width: 52ch; }
-  .review-card .ctas { margin: 0; }
-  .review-card .btn-primary { background: #fff; color: var(--ink); }
-  .review-card .btn-ghost { color: #fff; border-color: #56618f; }
-  .trust h2 { margin-bottom: 1.5rem; }
-  .trust .card a { display: inline-block; margin-top: 0.75rem; }
-  @media (max-width: 900px) {
-    .hero-grid, .flags-grid, .review-card { grid-template-columns: 1fr; }
-    .hero-art { display: none; }
-    .quick-grid { grid-template-columns: 1fr 1fr; }
+  .flag-list li { background: var(--urgent-soft); color: #5e1f1a; border-radius: 16px; padding: 1rem 1.2rem; font-size: 0.975rem; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .trio h3 { font-size: 1.1rem; font-weight: 500; }
+  .trio p { color: var(--ink-2); margin: 0.5rem 0 0.75rem; }
+  .closer { text-align: center; }
+  .closer .hero { margin-inline: auto; }
+  .closer .lead { margin: 1rem 0 0; }
+  .closer .ctas { justify-content: center; }
+  @media (max-width: 820px) {
+    .panel, .split, .trio, .quick-grid { grid-template-columns: 1fr; }
+    .note { margin-top: 0; }
+    .row { grid-template-columns: 2.5rem 1fr; }
+    .row em { grid-column: 2; }
   }
-  @media (max-width: 520px) { .quick-grid { grid-template-columns: 1fr; } }
 </style>

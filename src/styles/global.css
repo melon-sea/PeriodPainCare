@@ -7,7 +7,7 @@
   --font-zh-hant: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 
   /* colour: blue and pink: blue for actions and links, pink for accents and soft fills */
-  --bg: #fafbff;
+  --bg: #fcfcfe;
   --surface: #ffffff;
   --surface-2: #eef2fd;
   --ink: #1b2347;
@@ -32,7 +32,7 @@
   --radius: 14px;
   --radius-sm: 8px;
   --shadow: 0 1px 2px rgba(31, 26, 28, 0.05), 0 4px 16px rgba(31, 26, 28, 0.04);
-  --wrap: 1120px;
+  --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
 
   --fs-hero: clamp(2.5rem, 1.5rem + 4vw, 4rem);
@@ -44,9 +44,9 @@
   --fs-small: 0.875rem;
   --fs-caption: 0.75rem;
 
-  --ls-hero: -0.026em;
-  --ls-h1: -0.022em;
-  --ls-h2: -0.016em;
+  --ls-hero: -0.035em;
+  --ls-h1: -0.03em;
+  --ls-h2: -0.028em;
   --ls-h3: -0.008em;
   --ls-lead: 0em;
   --ls-body: 0em;
@@ -54,9 +54,9 @@
   --ls-caption: 0.012em;
   --ls-tag: 0.06em;
 
-  --lh-hero: 1.04;
+  --lh-hero: 1.05;
   --lh-h1: 1.08;
-  --lh-h2: 1.15;
+  --lh-h2: 1.12;
   --lh-h3: 1.25;
   --lh-lead: 1.45;
   --lh-body: 1.6;
@@ -98,7 +98,8 @@ body {
 :where([lang|="ja"]) { font-family: var(--font-ja); letter-spacing: var(--ls-body); line-height: var(--lh-body); line-break: strict; }
 :where([lang|="zh"]) { font-family: var(--font-zh-hant); letter-spacing: var(--ls-body); line-height: var(--lh-body); line-break: strict; }
 
-h1, h2, h3, .hero { margin: 0; font-weight: 650; text-wrap: balance; color: var(--ink); }
+h1, h2, .hero { font-weight: 450 !important; }
+h1, h2, h3, .hero { margin: 0; font-weight: 600; text-wrap: balance; color: var(--ink); }
 .hero { font-size: var(--fs-hero); letter-spacing: var(--ls-hero); line-height: var(--lh-hero); }
 h1 { font-size: var(--fs-h1); letter-spacing: var(--ls-h1); line-height: var(--lh-h1); }
 h2 { font-size: var(--fs-h2); letter-spacing: var(--ls-h2); line-height: var(--lh-h2); }
@@ -180,3 +181,11 @@ input, select, textarea, button { font: inherit; }
   border-radius: var(--radius-sm); background: var(--surface); color: var(--ink);
 }
 .input:focus { border-color: var(--ink-3); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* page frame: hairlines down both sides, dots where sections meet */
+main > .frame, .frame { position: relative; max-width: var(--wrap); margin: 0 auto; border-inline: 1px solid var(--line); padding-inline: clamp(16px, 4vw, 48px); }
+.frame + .frame { border-top: 1px solid var(--line); }
+.frame + .frame::before, .frame + .frame::after { content: ""; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #c3cbe6; }
+.frame + .frame::before { left: -4px; }
+.frame + .frame::after { right: -4px; }
+@media (max-width: 1200px) { .frame { border-inline: 0; } .frame + .frame::before, .frame + .frame::after { display: none; } }

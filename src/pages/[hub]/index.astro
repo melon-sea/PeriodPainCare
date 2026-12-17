@@ -20,12 +20,12 @@ const intro: Record<string, string> = {
 };
 const tools = hub === "relief" ? ["period-pain-tracker"] : ["cramp-scale"];
 ---
-<BaseLayout title={`${info.name}: guides`} description={`${info.blurb} Clear, evidence-based guides reviewed by clinicians.`} noindex={thin}>
+<BaseLayout title={`${info.name}: guides`} description={`${info.blurb} Clear, sourced guides, each with a named reviewer.`} noindex={thin}>
   <section class="wrap hub">
     <p class="tag">Guides</p>
     <h1>{info.name}</h1>
     <p class="lead intro">{intro[hub]}</p>
-    {articles.length === 0 && <p>Guides in this section are in medical review. They will appear here once a clinician has checked them.</p>}
+    {articles.length === 0 && <p>Guides in this section are being reviewed. They will appear here once they've been checked.</p>}
     <div class="grid list">
       {articles.map((a) => (
         <a class="card" href={articleUrl(a)}>

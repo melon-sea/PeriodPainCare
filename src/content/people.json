@@ -4,6 +4,13 @@
     "name": "PeriodPainCare Editorial Team",
     "role": "editor",
     "isOrganization": true,
-    "bio": "We research, write and update our articles using clinical guidelines and public health sources. Every medical article is checked by a licensed clinician before it is published. Our medical reviewers are listed on their own profile pages."
+    "bio": "We research, write and update our articles using clinical guidelines and public health sources. Before a guide is published, a named reviewer checks it against its sources. Reviewers and their qualifications are listed on each guide."
+  },
+  {
+    "id": "wang-yuan",
+    "name": "汪愿 (Wang Yuan)",
+    "role": "contentReviewer",
+    "credentials": "Bachelor's degree in Pharmacy",
+    "bio": "Checks each guide's facts against its cited sources, including any medicine information. Wang Yuan holds a bachelor's degree in pharmacy. We do not claim a clinical license for our reviewer, and nothing on this site is personal medical advice."
   }
 ]

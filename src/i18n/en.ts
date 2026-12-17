@@ -17,10 +17,11 @@ export const en = {
   },
   article: {
     medicallyReviewedBy: "Medically reviewed by",
+    contentReviewedBy: "Content reviewed by",
     writtenBy: "Written by",
     reviewed: "Reviewed",
     updated: "Updated",
-    pendingReview: "Draft: pending medical review. Not published.",
+    pendingReview: "Draft: pending review. Not published.",
     keyTakeaways: "Key takeaways",
     contents: "On this page",
     whatMayHelp: "What may help",

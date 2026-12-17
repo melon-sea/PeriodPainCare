@@ -76,9 +76,9 @@ const jsonLd = [
       <div class="trust small">
         <span>{ui.article.writtenBy} <a href={`/authors/${author?.id}/`}>{author?.data.name}</a></span>
         {reviewer ? (
-          <span>{ui.article.medicallyReviewedBy} <a href={`/authors/${reviewer.id}/`}>{reviewer.data.name}</a>{reviewer.data.credentials && `, ${reviewer.data.credentials}`}</span>
+          <span>{reviewer.data.role === "medicalReviewer" ? ui.article.medicallyReviewedBy : ui.article.contentReviewedBy} <a href={`/authors/${reviewer.id}/`}>{reviewer.data.name}</a>{reviewer.data.credentials && `, ${reviewer.data.credentials}`}</span>
         ) : (
-          <span class="pending">Medical review pending</span>
+          <span class="pending">Review pending</span>
         )}
         {d.reviewedAt && <span>{ui.article.reviewed} {formatDate(d.reviewedAt, lang)}</span>}
         <span>{ui.article.updated} {formatDate(d.updatedAt, lang)}</span>
@@ -181,9 +181,12 @@ const jsonLd = [
   .h-small { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); margin-bottom: 1rem; }
   .faq { max-width: var(--measure); }
   .faq h2 { margin-bottom: 0.75rem; }
-  .faq details { border-top: 1px solid var(--line); padding: 0.9rem 0; }
-  .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.15rem; }
+  .faq details + details { margin-top: 0.6rem; }
+  .faq summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-content: center; color: var(--ink-2); }
+  .faq details[open] summary::after { content: "−"; }
   .faq p { margin: 0.6rem 0 0; color: var(--ink-2); }
   .refs { max-width: var(--measure); }
   .refs ol { padding-left: 1.4em; font-size: 0.925rem; color: var(--ink-2); }

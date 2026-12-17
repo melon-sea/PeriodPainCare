@@ -14,6 +14,6 @@ Astro static site. English first; `ja` and `zh-hant` are registered in `src/i18n
 The build fails if a published article has no reviewer.
 
 ## Before launch
-- [ ] Medical reviewer signs off the articles and `src/content/red-flags.json`
+- [ ] (optional) add a licensed clinician as `medicalReviewer` (credentials + license URL) and update the review policy page
 - [ ] `PUBLIC_CONTACT_EMAIL` and, when ready, `PUBLIC_NEWSLETTER_ACTION`
 - [ ] Legal review of the privacy and affiliate pages and `src/config/banned-words.mjs`
