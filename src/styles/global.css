@@ -6,20 +6,20 @@
   --font-ja: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
   --font-zh-hant: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 
-  /* colour: blue and pink: blue for actions and links, pink for accents and soft fills */
-  --bg: #fcfcfe;
+  /* colour: pink only (palette from the build plan): deep rose for actions and links, soft rose for fills */
+  --bg: #fcf8f9;
   --surface: #ffffff;
-  --surface-2: #eef2fd;
-  --ink: #1b2347;
-  --ink-2: #4b5375;
-  --ink-3: #686f8f;
-  --line: #dfe4f4;
-  --accent: #c2386f;
-  --accent-ink: #2b55b5;
-  --accent-soft: #fde9f1;
-  --blue: #2b55b5;
-  --blue-soft: #e7eefc;
-  --pink-light: #f9b8d2;
+  --surface-2: #f8eef1;
+  --ink: #38252d;
+  --ink-2: #625a60;
+  --ink-3: #75696f;
+  --line: #ecdde2;
+  --accent: #a94365;
+  --accent-ink: #a94365;
+  --accent-soft: #f5dde4;
+  --blue: #a94365;
+  --blue-soft: #fbeef2;
+  --pink-light: #eeb3c5;
   --good: #3f6b58;
   --good-soft: #e5efe9;
   --some: #7a5f16;
@@ -129,7 +129,7 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid transparent; transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 .btn-primary { background: var(--blue); color: #fff; }
-.btn-primary:hover { background: #23469a; color: #fff; }
+.btn-primary:hover { background: #8d3453; color: #fff; }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--ink-3); color: var(--ink); }
 
@@ -139,7 +139,7 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: var(--radius); padding: 1.25rem 1.25rem 1.35rem; color: inherit; text-decoration: none;
   transition: border-color 0.15s, transform 0.15s;
 }
-a.card:hover { border-color: #c3cdec; transform: translateY(-1px); color: inherit; }
+a.card:hover { border-color: #e3bfcb; transform: translateY(-1px); color: inherit; }
 .card h3 { font-size: 1.125rem; letter-spacing: -0.006em; line-height: 1.3; }
 .card p { margin: 0.5rem 0 0; color: var(--ink-2); font-size: 0.975rem; line-height: 1.5; }
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
@@ -185,7 +185,7 @@ input, select, textarea, button { font: inherit; }
 /* page frame: hairlines down both sides, dots where sections meet */
 main > .frame, .frame { position: relative; max-width: var(--wrap); margin: 0 auto; border-inline: 1px solid var(--line); padding-inline: clamp(16px, 4vw, 48px); }
 .frame + .frame { border-top: 1px solid var(--line); }
-.frame + .frame::before, .frame + .frame::after { content: ""; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #c3cbe6; }
+.frame + .frame::before, .frame + .frame::after { content: ""; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #e3bfcb; }
 .frame + .frame::before { left: -4px; }
 .frame + .frame::after { right: -4px; }
 @media (max-width: 1200px) { .frame { border-inline: 0; } .frame + .frame::before, .frame + .frame::after { display: none; } }

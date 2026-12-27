@@ -2,7 +2,7 @@ import { defineCollection, reference } from "astro:content";
 import { glob, file } from "astro/loaders";
 import { z } from "astro/zod";
 
-const locale = z.enum(["en", "ja", "zh-hant"]).default("en");
+const locale = z.enum(["en", "ja", "zh-hant", "zh-hans", "es", "fr"]).default("en");
 const status = z.enum(["draft", "review", "published"]);
 const hub = z.enum(["period-pain", "symptoms", "conditions", "relief"]);
 const toolId = z.enum(["cramp-scale", "period-pain-tracker", "doctor-checklist"]);
