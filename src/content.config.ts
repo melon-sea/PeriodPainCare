@@ -9,7 +9,12 @@ const toolId = z.enum(["cramp-scale", "period-pain-tracker", "doctor-checklist"]
 
 /** Medical articles. One MDX file per article per locale. */
 const articles = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: "./src/content/articles" }),
+  // English keeps id = slug; other locales get "<lang>/<slug>" so translations never collide with English.
+  loader: glob({
+    pattern: "**/*.mdx",
+    base: "./src/content/articles",
+    generateId: ({ data }) => (!data.lang || data.lang === "en" ? String(data.slug) : `${data.lang}/${data.slug}`),
+  }),
   schema: z
     .object({
       title: z.string().max(90),
