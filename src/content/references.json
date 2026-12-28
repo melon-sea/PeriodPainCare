@@ -79,5 +79,31 @@
     "type": "review",
     "year": 2018,
     "accessedAt": "2026-12-17"
+  },
+  {
+    "id": "kotobank-period-pain",
+    "title": "period pain（プログレッシブ英和中辞典 第5版）",
+    "publisher": "コトバンク（小学館）",
+    "url": "https://kotobank.jp/ejword/period%20pain",
+    "type": "patientEd",
+    "accessedAt": "2026-12-28"
+  },
+  {
+    "id": "mhlw-healthcare-lab-dysmenorrhea",
+    "title": "月経困難症",
+    "publisher": "女性の健康推進室 ヘルスケアラボ（厚生労働省）／国立成育医療研究センター監修",
+    "url": "https://w-health.jp/monthly/dysmenorrhea/",
+    "type": "patientEd",
+    "year": 2024,
+    "accessedAt": "2026-12-28"
+  },
+  {
+    "id": "msd-home-ja-menstrual-pain",
+    "title": "月経痛（月経困難症）",
+    "publisher": "MSDマニュアル家庭版",
+    "url": "https://www.msdmanuals.com/ja-jp/home/22-%E5%A5%B3%E6%80%A7%E3%81%AE%E5%81%A5%E5%BA%B7%E4%B8%8A%E3%81%AE%E5%95%8F%E9%A1%8C/%E6%9C%88%E7%B5%8C%E9%9A%9C%E5%AE%B3%E3%81%A8%E7%95%B0%E5%B8%B8%E3%81%AA%E7%95%B0%E5%B8%B8%E5%AD%90%E5%AE%AE%E5%87%BA%E8%A1%80/%E6%9C%88%E7%B5%8C%E7%97%9B",
+    "type": "patientEd",
+    "year": 2025,
+    "accessedAt": "2026-12-28"
   }
 ]
